@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]  # Server web per Python
+sqlalchemy         # ORM per il Database
+psycopg2-binary    # Driver per PostgreSQL
+pydantic           # Validazione dati
+passlib[bcrypt]    # Per l'hashing delle password
+python-jose[cryptography] # Per i token JWT
+cryptography       # Per AES e RSA
+python-multipart   # Per l'upload dei file
+bcrypt==4.0.1
+python-dotenv

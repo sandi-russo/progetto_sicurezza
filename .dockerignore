@@ -1,0 +1,9 @@
+# Ignora le dipendenze locali e gli ambienti virtuali
+node_modules/
+venv/
+__pycache__/
+.git/
+.env
+.DS_Store
+dist/
+build/

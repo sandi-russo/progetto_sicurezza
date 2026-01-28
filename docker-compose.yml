@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  # 1. IL DATABASE (Come prima)
+  db:
+    image: postgres:15
+    container_name: fort_knox_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - fort_knox_net
+
+  # 2. IL BACKEND (Python + FastAPI)
+  backend:
+    build: ./backend             # Usa il Dockerfile nella cartella backend
+    container_name: fort_knox_backend
+    restart: always
+    depends_on:
+      - db                       # Aspetta che il DB sia pronto
+    env_file:
+      - .env                     # Passa le variabili (password, chiavi)
+    environment:
+      # IMPORTANTE: Dentro la rete Docker, il DB si chiama "db", non "localhost"
+      - POSTGRES_HOST=db         
+    ports:
+      - "8001:8001"              # Espone la porta 8001 all'esterno
+    volumes:
+      # Persistenza: Salva i file caricati nella cartella del tuo PC
+      - ./backend/uploaded_files:/app/uploaded_files
+    networks:
+      - fort_knox_net
+
+  # 3. IL FRONTEND (React + Nginx)
+  frontend:
+    build: ./frontend            # Usa il Dockerfile nella cartella frontend
+    container_name: fort_knox_frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"                # Mappa la porta 5173 del tuo PC alla 80 di Nginx
+    networks:
+      - fort_knox_net
+
+# Creiamo una rete privata virtuale dove i container si vedono tra loro
+networks:
+  fort_knox_net:
+    driver: bridge
+
+volumes:
+  postgres_data:
