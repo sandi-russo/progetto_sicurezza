@@ -1,42 +1,155 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
+/* RESET E BASE */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #0f172a; /* Blu scuro profondo (Slate 900) */
+  color: #e2e8f0;            /* Grigio chiaro per testo */
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* CONTENITORE CENTRALE */
+.app-container {
+  width: 100%;
+  max-width: 500px; /* Larghezza tipo app mobile */
+  margin-top: 50px;
+  padding: 20px;
+}
+
+/* LOGIN BOX */
+.login-box {
+  background-color: #1e293b; /* Slate 800 */
   padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
   text-align: center;
+  border: 1px solid #334155;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.login-box h2 {
+  color: #38bdf8; /* Azzurro Cyber */
+  margin-bottom: 1.5rem;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* DASHBOARD */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.logout-btn {
+  background: transparent;
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
 }
 
+/* CARDS (SALDO E AZIONI) */
 .card {
-  padding: 2em;
+  background-color: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #334155;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
 }
 
-.read-the-docs {
-  color: #888;
+.balance-title {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
+
+.balance-amount {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #10b981; /* Verde smeraldo */
+  margin-top: 5px;
+}
+
+/* INPUT E FORM */
+.input-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  background-color: #0f172a;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background-color: #38bdf8; /* Azzurro */
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #0ea5e9;
+}
+
+/* LISTA TRANSAZIONI */
+.transactions-list {
+  list-style: none;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid #334155;
+}
+
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+.t-info strong {
+  display: block;
+  color: #e2e8f0;
+}
+.t-date {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+.t-amount {
+  font-weight: bold;
+}
+.t-amount.neg { color: #ef4444; } /* Rosso uscite */
+.t-amount.pos { color: #10b981; } /* Verde entrate */
